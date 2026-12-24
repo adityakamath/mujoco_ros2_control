@@ -5,6 +5,10 @@ project(mujoco_ros2_control)
 find_package(ros2_control_cmake REQUIRED)
 # Must run before any add_library/add_executable: add_compile_options only affects targets created afterwards.
 set_compiler_options()
+if(APPLE)
+  # size_t is unsigned long here too, but clang also flags the int conversions GCC lets pass.
+  add_compile_options(-Wno-error=sign-conversion)
+endif()
 export_windows_symbols()
 
 # find dependencies
@@ -74,11 +78,13 @@ set_target_properties(mujoco_ros2_control PROPERTIES
 # Force tinyxml2 to appear first in the DT_NEEDED entries by using LINK_OPTIONS.
 # TODO: Remove this after the following is resolved and the next ROS sync
 # https://github.com/pal-robotics/mujoco_vendor/issues/2
+if(NOT APPLE)
 target_link_options(mujoco_ros2_control PUBLIC
   "LINKER:--push-state,--no-as-needed"
   "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
   "LINKER:--pop-state"
 )
+endif()
 target_link_libraries(mujoco_ros2_control
 PUBLIC
   ament_index_cpp::ament_index_cpp

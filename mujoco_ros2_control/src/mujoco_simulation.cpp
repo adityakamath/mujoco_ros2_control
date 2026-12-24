@@ -250,7 +250,7 @@ static void loadPluginsFromDirectory(const std::string& plugin_dir)
     }
 
     const auto& path = entry.path();
-    if (path.extension() != ".so")
+    if (path.extension() != ".so" && path.extension() != ".dylib")
     {
       continue;
     }
@@ -1636,7 +1636,7 @@ void MujocoSimulation::physics_loop()
                    currentCPU - startCPU < Seconds(refreshTime))
             {
               // measure slowdown before first step
-              if (!measured && elapsedSim)
+              if (!measured && elapsedSim != 0.0)
               {
                 sim_->measured_slowdown =
                     static_cast<float>(std::chrono::duration<double>(elapsedCPU).count() / elapsedSim);
