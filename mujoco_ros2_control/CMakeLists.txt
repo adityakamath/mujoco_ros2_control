@@ -67,6 +67,9 @@ add_library(mujoco_ros2_control SHARED
     src/mujoco_simulation.cpp
     src/mujoco_system_interface.cpp
 )
+if(APPLE)
+  target_sources(mujoco_ros2_control PRIVATE src/ui_main_thread.cpp)
+endif()
 # Ensure MuJoCo library can be found at runtime regardless of how it was installed above.
 # mujoco_vendor installs libmujoco.so under opt/mujoco_vendor/lib/ relative to the
 # install prefix, so that directory must be in the RPATH alongside the standard lib/.
@@ -147,6 +150,10 @@ add_executable(ros2_control_node src/mujoco_ros2_control_node.cpp)
 target_link_libraries(ros2_control_node PUBLIC
   controller_manager::controller_manager
 )
+if(APPLE)
+  target_link_libraries(ros2_control_node PRIVATE mujoco_ros2_control)
+  set_target_properties(ros2_control_node PROPERTIES INSTALL_RPATH "@loader_path/..")
+endif()
 install(
   TARGETS ros2_control_node
   RUNTIME DESTINATION lib/${PROJECT_NAME}

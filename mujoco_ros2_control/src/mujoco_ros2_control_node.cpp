@@ -21,6 +21,10 @@
 #include <hardware_interface/version.h>
 #include <controller_manager/controller_manager.hpp>
 #include <rclcpp/executors.hpp>
+
+#ifdef __APPLE__
+#include "mujoco_ros2_control/ui_main_thread.hpp"
+#endif
 #include <realtime_tools/realtime_helpers.hpp>
 
 using namespace std::chrono_literals;
@@ -205,7 +209,12 @@ int main(int argc, char ** argv)
     });
 
   executor->add_node(cm);
+#ifdef __APPLE__
+  // The MuJoCo viewer needs the main thread, so ROS spins on another one.
+  mujoco_ros2_control::ui_main_thread::run([&executor]() { executor->spin(); });
+#else
   executor->spin();
+#endif
   cm_thread.join();
   rclcpp::shutdown();
   return 0;

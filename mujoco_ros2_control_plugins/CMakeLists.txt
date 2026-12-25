@@ -80,7 +80,9 @@ target_link_libraries(mujoco_ros2_control_plugins_impl PUBLIC
   ${GL_LIBS}
 )
 if(APPLE)
-  target_include_directories(mujoco_ros2_control_plugins_impl PRIVATE apple_stub)
+  target_include_directories(mujoco_ros2_control_plugins_impl PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/apple_stub>
+  )
 endif()
 target_compile_definitions(mujoco_ros2_control_plugins_impl PRIVATE
   REALTIME_TOOLS_VERSION_MAJOR=${realtime_tools_VERSION_MAJOR}
@@ -124,11 +126,13 @@ if(BUILD_TESTING)
   # Force tinyxml2 to appear first in the DT_NEEDED entries by using LINK_OPTIONS.
   # TODO: Remove this after the following is resolved and the next ROS sync
   # https://github.com/pal-robotics/mujoco_vendor/issues/2
-  target_link_options(test_external_wrench_plugin PUBLIC
-    "LINKER:--push-state,--no-as-needed"
-    "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
-    "LINKER:--pop-state"
-  )
+  if(NOT APPLE)
+    target_link_options(test_external_wrench_plugin PUBLIC
+      "LINKER:--push-state,--no-as-needed"
+      "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
+      "LINKER:--pop-state"
+    )
+  endif()
 
   ament_add_gtest(test_free_joint_state_publisher_plugin
     test/test_free_joint_state_publisher_plugin.cpp
@@ -140,11 +144,13 @@ if(BUILD_TESTING)
     mujoco_ros2_control_plugins_impl
     ${mujoco_ros2_control_msgs_TARGETS}
   )
-  target_link_options(test_free_joint_state_publisher_plugin PUBLIC
-    "LINKER:--push-state,--no-as-needed"
-    "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
-    "LINKER:--pop-state"
-  )
+  if(NOT APPLE)
+    target_link_options(test_free_joint_state_publisher_plugin PUBLIC
+      "LINKER:--push-state,--no-as-needed"
+      "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
+      "LINKER:--pop-state"
+    )
+  endif()
 
   ament_add_gtest(test_camera_plugin
     test/test_camera_plugin.cpp
@@ -157,11 +163,13 @@ if(BUILD_TESTING)
     ${sensor_msgs_TARGETS}
     ${std_srvs_TARGETS}
   )
-  target_link_options(test_camera_plugin PUBLIC
-    "LINKER:--push-state,--no-as-needed"
-    "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
-    "LINKER:--pop-state"
-  )
+  if(NOT APPLE)
+    target_link_options(test_camera_plugin PUBLIC
+      "LINKER:--push-state,--no-as-needed"
+      "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
+      "LINKER:--pop-state"
+    )
+  endif()
 
   ament_add_gtest(test_3d_lidar_plugin
     test/test_3d_lidar_plugin.cpp
@@ -174,11 +182,13 @@ if(BUILD_TESTING)
     ${sensor_msgs_TARGETS}
     ament_index_cpp::ament_index_cpp
   )
-  target_link_options(test_3d_lidar_plugin PUBLIC
-    "LINKER:--push-state,--no-as-needed"
-    "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
-    "LINKER:--pop-state"
-  )
+  if(NOT APPLE)
+    target_link_options(test_3d_lidar_plugin PUBLIC
+      "LINKER:--push-state,--no-as-needed"
+      "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
+      "LINKER:--pop-state"
+    )
+  endif()
 
   ament_add_gtest(test_base_velocity_plugin
     test/test_base_velocity_plugin.cpp
@@ -190,11 +200,13 @@ if(BUILD_TESTING)
     mujoco_ros2_control_plugins_impl
     ${geometry_msgs_TARGETS}
   )
-  target_link_options(test_base_velocity_plugin PUBLIC
-    "LINKER:--push-state,--no-as-needed"
-    "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
-    "LINKER:--pop-state"
-  )
+  if(NOT APPLE)
+    target_link_options(test_base_velocity_plugin PUBLIC
+      "LINKER:--push-state,--no-as-needed"
+      "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
+      "LINKER:--pop-state"
+    )
+  endif()
 
   ament_add_gtest(test_fts_grav_comp_plugin
     test/test_fts_grav_comp_plugin.cpp
@@ -207,11 +219,13 @@ if(BUILD_TESTING)
     ${geometry_msgs_TARGETS}
     ${std_srvs_TARGETS}
   )
-  target_link_options(test_fts_grav_comp_plugin PUBLIC
-    "LINKER:--push-state,--no-as-needed"
-    "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
-    "LINKER:--pop-state"
-  )
+  if(NOT APPLE)
+    target_link_options(test_fts_grav_comp_plugin PUBLIC
+      "LINKER:--push-state,--no-as-needed"
+      "$<TARGET_LINKER_FILE:tinyxml2::tinyxml2>"
+      "LINKER:--pop-state"
+    )
+  endif()
 endif()
 
 # Install include directory

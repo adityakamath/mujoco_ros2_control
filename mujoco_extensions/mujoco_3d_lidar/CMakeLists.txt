@@ -34,7 +34,7 @@ if(mujoco_SIMULATE)
   cmake_path(SET mujoco_BIN_PATH NORMALIZE ${mujoco_SIMULATE}/..)
   install(CODE "
     execute_process(
-      COMMAND cp -f \"\${CMAKE_INSTALL_PREFIX}/lib/${PROJECT_NAME}/mujoco_plugin/libmujoco_3d_lidar.so\"
+      COMMAND cp -f \"\${CMAKE_INSTALL_PREFIX}/lib/${PROJECT_NAME}/mujoco_plugin/libmujoco_3d_lidar${CMAKE_SHARED_LIBRARY_SUFFIX}\"
                     \"${mujoco_BIN_PATH}/mujoco_plugin/\"
       RESULT_VARIABLE _err)
     if(_err)

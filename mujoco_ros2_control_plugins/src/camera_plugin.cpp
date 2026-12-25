@@ -568,6 +568,29 @@ void CameraPlugin::update_cameras()
     return;
   }
 
+#ifdef __APPLE__
+  // CGL crashes on GL calls without a current context, and trigger_update() renders on the caller's thread.
+  if (!egl_context_)
+  {
+    return;
+  }
+  const struct CurrentContext
+  {
+    CGLContextObj context;
+    CGLContextObj previous = CGLGetCurrentContext();
+    explicit CurrentContext(CGLContextObj c) : context(c)
+    {
+      CGLLockContext(context);  // one thread renders at a time
+      CGLSetCurrentContext(context);
+    }
+    ~CurrentContext()
+    {
+      CGLSetCurrentContext(previous);
+      CGLUnlockContext(context);
+    }
+  } current_context(egl_context_);
+#endif
+
   // Rendering is done offscreen using the data snapshot taken in `update_write`.
   mjr_setBuffer(mjFB_OFFSCREEN, &mjr_con_);
 
