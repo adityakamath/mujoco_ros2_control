@@ -3,8 +3,10 @@ name: build_macos
 # Build only: compiles the packages and their tests on Apple Silicon, and runs no tests.
 on:
   push:
+    tags:
+      - '*'
     branches:
-      - macos-support  # temporary, to try this workflow on a fork
+      - main
   pull_request:
     types:
       - opened
